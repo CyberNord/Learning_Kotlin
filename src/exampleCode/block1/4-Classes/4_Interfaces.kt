@@ -23,7 +23,7 @@ sealed interface Named {
     val name: String
 }
 
-class Animal(
+open class Animal(
     override val name: String, // we can also override properties in the primary constructor
     val kind: String
 ) : Printable, Named {

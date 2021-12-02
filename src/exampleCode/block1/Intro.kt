@@ -1,7 +1,6 @@
 package exampleCode.block1
 
 import java.awt.Color
-import java.io.File
 
 fun main() {
     println("Hello World")
