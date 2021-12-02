@@ -1,4 +1,6 @@
 
+package ass1
+
 // Row 1 Element interface
 sealed interface Element
 
@@ -52,7 +54,7 @@ data class ListItem(override val elements: List<Element>) : ContaierElement{
 data class HTMLList(override val elements: List<Element>) : ContaierElement {
     override var tag: String
         get() = "html-list"
-        private set(value) {}
+        set(value) {}
 
     constructor(vararg elements: ListItem, tag: String) : this(elements.toList()) {
         val ordered: Boolean
