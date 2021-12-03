@@ -9,7 +9,7 @@ data class Animal(
 ){
     var hairColor : String?  by StringFileStorage()
     var name: String?  by StringFileStorage()
-    var hairAmount : Int?  = null
+    var hairAmount : Int?  by IntFileStorage()
 
     override fun toString(): String{
         return "$dna -$name - $hairColor - $hairAmount"
@@ -43,6 +43,27 @@ class  StringFileStorage{
         }
         return null
     }
+}
+
+class IntFileStorage {
+    operator fun setValue(thisRef: Animal, property: KProperty<*>, newValue: Int?) {
+        val f = File(propertyFileName(thisRef, property))
+        if(f.exists()) {
+            f.delete()
+        }
+        if(newValue != null){
+            f.createNewFile()
+            f.writeText(newValue.toString())
+        }
+    }
+    operator fun getValue(thisRef: Animal, property: KProperty<*>): Int? {
+        val f = File(propertyFileName(thisRef, property))
+        if(f.exists()) {
+            return f.readText().toInt()
+        }
+        return null
+    }
+
 }
 
 fun main(){
