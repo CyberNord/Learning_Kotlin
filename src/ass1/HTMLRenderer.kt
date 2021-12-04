@@ -39,6 +39,9 @@ data class Div(override val elements: List<Element>) : ContaierElement {
         get() = "div"
 
     constructor(vararg elements: Element) : this(elements.toList())
+
+    fun Div(elem: List<Element>){}
+    fun Div(lit: Array<ListItem>){}
 }
 
 // Row 4 Element 2
@@ -48,34 +51,38 @@ data class ListItem(override val elements: List<Element>) : ContaierElement{
 
     constructor(vararg elements: Element) : this(elements.toList())
 
+    fun Listitem(elem: Array<Element>){}
+    fun Listitem(elem: List<Element>){}
+
 }
 
 // Row 4 Element 3
-data class HTMLList(override val elements: List<Element>) : ContaierElement {
+data class HTMLList(override val elements: List<ListItem>, val ordered: Boolean) : ContaierElement {
+    // TODO
     override var tag: String
-        get() = "html-list"
+        get() = if(ordered)  "ol" else "ul"
         set(value) {}
 
-    constructor(vararg elements: ListItem, tag: String) : this(elements.toList()) {
-        val ordered: Boolean
-        this@HTMLList.tag = tag
-        when (tag) {
-            "ol" -> {
-                ordered = true
-            }
-            "ul" -> {
-                ordered = false
-            }
-            else -> { /* TODO Error case */ }
-        }
-    }
+
+//    constructor(vararg elements: List<ListItem>, ordered: Boolean) :this (TODO("Check i ned"))
+
+    fun HTMLList(bool: Boolean, lit: Array<ListItem>){}
+    fun HTMLList(lit: List<ListItem>, bool: Boolean ){}
 }
 
 // Row 4 Element 4
-data class Heading(override val text: String) : TaggedTextElement {
+data class Heading(override val text: String, val level : Int = 1) : TaggedTextElement {
     override var tag: String
-        get() = "h"     // Todo h1-h6
+        get() = "h$level"
         set(value) {}
+    init {
+        if(level > 6 || level < 1){
+            throw error("level is not in range 1-6: level=$level")
+        }
+    }
+
+    fun Heading(i: Int, str: String){}
+
 }
 
 
@@ -83,17 +90,48 @@ data class Heading(override val text: String) : TaggedTextElement {
 data class Paragraph(override val text: String) : TaggedTextElement {
     override val tag: String
         get() = "p"
+
+    fun Paragraph(str: String){}
+
 }
 
 // Row 4 Element 6
-data class Text(override val text: String) : TextElement
+data class Text(override val text: String) : TextElement{
+
+    fun Text(str: String){}
+}
 
 
 //------------------------------------------------------------
 
+// Row 5 Element 1
+object ElementKt{
+
+    fun h(content: String, num: Int) {}
+    fun h1(content: String) {}
+    fun h2(content: String) {}
+    fun h3(content: String) {}
+    fun h4(content: String) {}
+    fun h5(content: String) {}
+    fun h6(content: String) {}
+    fun indentEachLine(str: String, i: Int, ch: Char) {}
+    fun main() {}
+    fun p(str: String){}
+    fun text(str: String){}
+}
+
+// Row 5 Element 2
+data class Page(val elements: List<Element>, val title: String){
+
+//    constructor(vararg elements: Element, title: String) : this(TODO("Check i ned"))
+
+    fun Page(str: String, ele: Array<Element>){}
+    fun Page(str: String, ele: List<Element>){}
+}
+
 
 // Row 5 Element 3
 object HTMLRenderer {
-    //fun render(Element) : String = when ...
-    //fun render(Page) : String = when ...
+    fun render(ele: Element){}
+    fun render(p: Page){}
 }
