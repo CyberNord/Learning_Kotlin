@@ -11,9 +11,7 @@ fun main(){
 }
 
 
-data class Position(var horizontal: Int, var depth: Int) {
-
-}
+data class Position(var horizontal: Int, var depth: Int)
 
 fun day1() {
 // The problem-file
