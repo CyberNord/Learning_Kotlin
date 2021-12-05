@@ -4,14 +4,12 @@ import java.io.File
 
 fun main(){
 
+    println("-----------------------------------------\nday1: ")
     day1()
-//    day2()
+    println("-----------------------------------------\nday2: ")
+    day2()
 
 
-
-}
-
-fun day2() {
 
 }
 
@@ -63,9 +61,40 @@ Star 1
         }
         prev = sum
     }
-    println("In this example, there are $solution sums that are larger than the previous sum. ")
+    println("\nIn this example, there are $solution sums that are larger than the previous sum. ")
 }
 
-fun String.readContent(): String = File(this).readText()
+fun day2() {
+
+    val plannedCourse = "D:\\OneDrive\\Informatik\\Semester 5\\KV Kotlin\\homework\\src\\ass2\\input_2.txt".readLines()
+
+    val down = "down"
+    val up = "up"
+    val forward = "forward"
+
+    var depth = 0
+    var horizontal = 0
+
+    plannedCourse.forEach{ s ->
+        if(s.contains(forward)){
+            val x = s.remove("$forward ").toInt()
+            horizontal += x
+            println("forward $x adds $x to your horizontal position, a total of $horizontal")
+        }else if(s.contains(up)) {
+            val x = s.remove("$up ").toInt()
+            depth -= x
+            println("up $x decreases your depth by $x, resulting in a value of $depth")
+        }else if(s.contains(down )) {
+            val x = s.remove("$down ").toInt()
+            depth += x
+            println("up $x adds $x to your depth, resulting in a value of $depth")
+        }
+    }
+
+    println("\nAfter following these instructions, you will have a horizontal position of $horizontal and a depth of $depth. ")
+
+}
+
 fun String.readLines(): List<String> = File(this).readLines()
 fun String.readLinesAsInt() = this.readLines().map { it.toInt() }
+fun String.remove(str: String) = this.replace(str, "")
