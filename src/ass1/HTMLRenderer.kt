@@ -58,13 +58,12 @@ data class ListItem(override val elements: List<Element>) : ContaierElement{
 
 // Row 4 Element 3
 data class HTMLList(override val elements: List<ListItem>, val ordered: Boolean) : ContaierElement {
-    // TODO
     override var tag: String
         get() = if(ordered)  "ol" else "ul"
         set(value) {}
 
 
-//    constructor(vararg elements: List<ListItem>, ordered: Boolean) :this (TODO("Check i ned"))
+    constructor(vararg elements: ListItem, ordered: Boolean) :this (elements.toList(), ordered)
 
     fun HTMLList(bool: Boolean, lit: Array<ListItem>){}
     fun HTMLList(lit: List<ListItem>, bool: Boolean ){}
@@ -123,7 +122,7 @@ object ElementKt{
 // Row 5 Element 2
 data class Page(val elements: List<Element>, val title: String){
 
-//    constructor(vararg elements: Element, title: String) : this(TODO("Check i ned"))
+    constructor(vararg elements: Element, title: String) : this(elements.asList(),title)
 
     fun Page(str: String, ele: Array<Element>){}
     fun Page(str: String, ele: List<Element>){}
@@ -135,3 +134,11 @@ object HTMLRenderer {
     fun render(ele: Element){}
     fun render(p: Page){}
 }
+
+fun main(){
+    //do stuff
+}
+
+fun String.indentEachLine(depth: Int = 2, symbol: String = " ") = this.split("\n").joinToString("\n") { symbol.repeat(depth) + it }
+//  fun <T> Array<out T>.toList(): List<T>
+//  fun File.writeText(text: String, charset: Charset = Charsets.UTF_8): Unit
