@@ -8,8 +8,10 @@ fun main(){
     day1()
     println("-----------------------------------------\nday2: ")
     day2()
+}
 
 
+data class Position(var horizontal: Int, var depth: Int) {
 
 }
 
@@ -71,30 +73,28 @@ fun day2() {
     val down = "down"
     val up = "up"
     val forward = "forward"
-
-    var depth = 0
-    var horizontal = 0
+    val pos = Position(0,0)
 
     plannedCourse.forEach{ s ->
         if(s.contains(forward)){
             val x = s.remove("$forward ").toInt()
-            horizontal += x
-            println("forward $x adds $x to your horizontal position, a total of $horizontal")
+            pos.horizontal += x
+            println("forward $x adds $x to your horizontal position, a total of ${pos.horizontal}")
         }else if(s.contains(up)) {
             val x = s.remove("$up ").toInt()
-            depth -= x
-            println("up $x decreases your depth by $x, resulting in a value of $depth")
+            pos.depth -= x
+            println("up $x decreases your depth by $x, resulting in a value of ${pos.depth}")
         }else if(s.contains(down )) {
             val x = s.remove("$down ").toInt()
-            depth += x
-            println("up $x adds $x to your depth, resulting in a value of $depth")
+            pos.depth += x
+            println("up $x adds $x to your depth, resulting in a value of ${pos.depth}")
         }
     }
 
-    println("\nAfter following these instructions, you will have a horizontal position of $horizontal and a depth of $depth. ")
-
+    println("\nAfter following these instructions, you will have a horizontal position of ${pos.horizontal} and a depth of ${pos.depth}. ")
 }
 
+// extensions
 fun String.readLines(): List<String> = File(this).readLines()
 fun String.readLinesAsInt() = this.readLines().map { it.toInt() }
 fun String.remove(str: String) = this.replace(str, "")
