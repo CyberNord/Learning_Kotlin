@@ -65,6 +65,15 @@ data class HTMLList(override val elements: List<ListItem>, val ordered: Boolean)
 
     constructor(vararg elements: ListItem, ordered: Boolean) :this (elements.toList(), ordered)
 
+    //TODO
+    fun render(element: Element) : String{
+        return  element.javaClass.name.toString()
+    }
+
+    fun render(vararg elements: Element) : String {
+        return elements.forEach { render(it) }.toString()
+    }
+
     fun HTMLList(bool: Boolean, lit: Array<ListItem>){}
     fun HTMLList(lit: List<ListItem>, bool: Boolean ){}
 }
