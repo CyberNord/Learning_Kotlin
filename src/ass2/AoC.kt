@@ -5,8 +5,13 @@ import java.io.File
 fun main(){
 
     day1()
+//    day2()
 
 
+
+}
+
+fun day2() {
 
 }
 
@@ -20,7 +25,8 @@ Star 1
     var prev = Int.MAX_VALUE                                        // holds the prev value
     var idx = 0                                                     // index of array
     var valIdx = 0                                                  // value number in array 0 to 2
-    var data = Array(content.size+2) {Array(3) {0} }       // array to sort in values
+    val data = Array(content.size+2) {Array(3) {0} }       // array to sort in values
+    var solution = 0                                                // solution
 
     while( idx < content.size){
 
@@ -42,13 +48,13 @@ Star 1
 
 // Count the values that are bigger than the
 // previous
-    prev = Int.MAX_VALUE
     (2 until data.size).forEach { i ->
         val sum = data[i][0] + data[i][1] + data[i][2]
         if(prev == Int.MAX_VALUE){
             println("$sum (N/A - no previous sum)")
         }else if (sum > prev){
             println("$sum (increased)")
+            solution++
         }else if (sum < prev){
             println("$sum (decreased)")
         }else {             // sum == prev
@@ -57,10 +63,8 @@ Star 1
         }
         prev = sum
     }
+    println("In this example, there are $solution sums that are larger than the previous sum. ")
 }
-
-
-
 
 fun String.readContent(): String = File(this).readText()
 fun String.readLines(): List<String> = File(this).readLines()
