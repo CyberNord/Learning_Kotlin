@@ -1,6 +1,8 @@
 
 package ass1
 
+import ass1.ElementKt.h
+
 // Row 1 Element interface
 sealed interface Element
 
@@ -29,7 +31,6 @@ sealed interface ContaierElement: TaggedElement {
 
 // Row 3 Element 2
 sealed interface  TaggedTextElement : TaggedElement, TextElement
-
 
 //------------------------------------------------------------
 
@@ -93,12 +94,10 @@ data class Heading(override val text: String, val level : Int = 1) : TaggedTextE
     }
 
     fun Heading(i: Int, str: String){
-        Heading(i,str)
-        print("$openTag\n  $text\n$closeTag\n")
+        val heading = str.h(i)
+        print("${heading.openTag}$str${heading.closeTag}\n")
     }
-
 }
-
 
 // Row 4 Element 5
 data class Paragraph(override val text: String) : TaggedTextElement {
@@ -106,7 +105,7 @@ data class Paragraph(override val text: String) : TaggedTextElement {
         get() = "p"
 
     fun Paragraph(str: String){
-        print("$openTag\n  $str\n$closeTag\n")
+        print("$openTag$str$closeTag\n")
     }
 }
 
@@ -117,7 +116,6 @@ data class Text(override val text: String) : TextElement{
         print(str)
     }
 }
-
 
 //------------------------------------------------------------
 
@@ -170,13 +168,13 @@ object HTMLRenderer {
     fun render(ele: Element): String{
         when (ele) {
             is TextElement -> {
-                return ele.text //"TextElement"
+                return ele.text         //"TextElement"
             }
             is TaggedElement -> {
-                return ele.toString()//"TaggedElement"
+                return ele.toString()   //"TaggedElement"
             }
             is TaggedTextElement -> {
-                return ele.text
+                return ele.text         //"TaggedTextElement"
             }
             else -> {
                 return ""
