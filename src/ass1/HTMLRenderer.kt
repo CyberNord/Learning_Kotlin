@@ -17,7 +17,7 @@ sealed interface TaggedElement: Element {
     val openTag: String
         get() = "<$tag>"
     val closeTag: String
-        get() = "<$tag>"
+        get() = "</$tag>"
 }
 
 //------------------------------------------------------------
@@ -41,11 +41,11 @@ data class Div(override val elements: List<Element>) : ContaierElement {
     constructor(vararg elements: Element) : this(elements.toList())
 
     fun Div(elem: List<Element>){
-        elem.forEach { _ -> println("$openTag $elem $closeTag")}
+        elem.forEach { _ ->  print("$openTag\n  $elem\n$closeTag\n")}
     }
 
     fun Div(lit: Array<ListItem>){
-        lit.iterator().forEach { _ -> println("$openTag $lit $closeTag")}
+        lit.iterator().forEach { _ -> print("$openTag\n  $lit\n$closeTag\n")}
     }
 }
 
@@ -57,11 +57,11 @@ data class ListItem(override val elements: List<Element>) : ContaierElement{
     constructor(vararg elements: Element) : this(elements.toList())
 
     fun Listitem(elem: List<Element>){
-        elem.forEach { _ -> println("$openTag $elem $closeTag")}
+        elem.forEach { _ -> println("$openTag\n  $elem\n$closeTag\n")}
     }
 
     fun Listitem(lit: Array<Element>){
-        lit.iterator().forEach { _ -> println("$openTag $lit $closeTag")}
+        lit.iterator().forEach { _ -> println("$openTag\n  $lit\n$closeTag\n")}
     }
 
 
@@ -69,19 +69,19 @@ data class ListItem(override val elements: List<Element>) : ContaierElement{
 
 // Row 4 Element 3
 data class HTMLList(override val elements: List<ListItem>, val ordered: Boolean) : ContaierElement {
-    override var tag: String
+    override val tag: String
         get() = if(ordered)  "ol" else "ul"
-        set(value) {}
-
 
     constructor(vararg elements: ListItem, ordered: Boolean) :this (elements.toList(), ordered)
 
     fun HTMLList(bool: Boolean, lit: Array<ListItem>){
-        /*TODO do stuff*/
+        HTMLList(bool,lit)
+        print("$openTag\n  $elements\n$closeTag\n")
     }
 
     fun HTMLList(lit: List<ListItem>, bool: Boolean ){
-        /*TODO do stuff*/
+        HTMLList(lit,bool)
+        print("$openTag\n  $elements\n$closeTag\n")
     }
 }
 
@@ -97,7 +97,8 @@ data class Heading(override val text: String, val level : Int = 1) : TaggedTextE
     }
 
     fun Heading(i: Int, str: String){
-        /*TODO do stuff*/
+        Heading(i,str)
+        print("$openTag\n  $text\n$closeTag\n")
     }
 
 }
@@ -109,7 +110,7 @@ data class Paragraph(override val text: String) : TaggedTextElement {
         get() = "p"
 
     fun Paragraph(str: String){
-        /*TODO do stuff*/
+        println("$openTag\n  $str\n$closeTag")
     }
 
 }
@@ -118,7 +119,7 @@ data class Paragraph(override val text: String) : TaggedTextElement {
 data class Text(override val text: String) : TextElement{
 
     fun Text(str: String){
-        /*TODO do stuff*/
+        println(str)
     }
 }
 
@@ -176,7 +177,8 @@ Ein exhaustive when ist z.B.:
 when(x.val){...}
 
 Also ein when mit einem Element, auf das es sich bezieht.
-Du musst hier in der Methode render() ein when benutzen, dass auf den type des elements losgeht (sowas wie instance of). Also das wird dann irgendwie:
+Du musst hier in der Methode render() ein when benutzen,
+dass auf den type des elements losgeht (sowas wie instance of). Also das wird dann irgendwie:
 
 fun render(x: Element) = when(x.type){
 instanceof TaggedElement -> ...
@@ -185,7 +187,21 @@ instanceof TextElement->...
 
 aussehen, schätze ich
 */
-    fun render(ele: Element){
+    fun render(ele: Element): String{
+        when (ele) {
+            is TextElement -> {
+                return ele.text //"TextElement"
+            }
+            is TaggedElement -> {
+                return ele.toString()//"TaggedElement"
+            }
+            is TaggedTextElement -> {
+                return ele.text
+            }
+            else -> {
+                return ""
+            }
+        }
 
     }
     fun render(p: Page){
