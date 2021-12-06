@@ -65,15 +65,6 @@ data class HTMLList(override val elements: List<ListItem>, val ordered: Boolean)
 
     constructor(vararg elements: ListItem, ordered: Boolean) :this (elements.toList(), ordered)
 
-    //TODO
-    fun render(element: Element) : String{
-        return  element.javaClass.name.toString()
-    }
-
-    fun render(vararg elements: Element) : String {
-        return elements.forEach { render(it) }.toString()
-    }
-
     fun HTMLList(bool: Boolean, lit: Array<ListItem>){}
     fun HTMLList(lit: List<ListItem>, bool: Boolean ){}
 }
@@ -115,17 +106,30 @@ data class Text(override val text: String) : TextElement{
 // Row 5 Element 1
 object ElementKt{
 
-    fun h(content: String, num: Int) {}
-    fun h1(content: String) {}
-    fun h2(content: String) {}
-    fun h3(content: String) {}
-    fun h4(content: String) {}
-    fun h5(content: String) {}
-    fun h6(content: String) {}
+    fun String.h(level: Int): Heading =
+        when(level){
+            1 -> this.h1()
+            2 -> this.h2()
+            3 -> this.h3()
+            4 -> this.h4()
+            5 -> this.h5()
+            6 -> this.h6()
+            else -> {Heading(this, level)}
+        }
+
+    fun String.h1(): Heading = Heading(this, 1)
+    fun String.h2(): Heading = Heading(this, 2)
+    fun String.h3(): Heading = Heading(this, 3)
+    fun String.h4(): Heading = Heading(this, 4)
+    fun String.h5(): Heading = Heading(this, 5)
+    fun String.h6(): Heading = Heading(this, 6)
+
     fun indentEachLine(str: String, i: Int, ch: Char) {}
-    fun main() {}
-    fun p(str: String){}
-    fun text(str: String){}
+
+    fun main() { /*do stuff*/ }
+
+    fun String.p(): Paragraph = Paragraph(this)
+    fun String.text(): Text = Text(this)
 }
 
 // Row 5 Element 2
@@ -140,13 +144,13 @@ data class Page(val elements: List<Element>, val title: String){
 
 // Row 5 Element 3
 object HTMLRenderer {
-    fun render(ele: Element){}
-    fun render(p: Page){}
+    fun render(ele: Element){
+        //Todo exausted while
+    }
+    fun render(p: Page){
+    }
 }
 
-fun main(){
-    //do stuff
-}
 
 fun String.indentEachLine(depth: Int = 2, symbol: String = " ") = this.split("\n").joinToString("\n") { symbol.repeat(depth) + it }
 //  fun <T> Array<out T>.toList(): List<T>
