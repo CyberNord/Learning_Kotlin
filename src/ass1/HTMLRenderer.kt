@@ -109,6 +109,7 @@ fun String.indentEachLine(depth: Int = 2, symbol: String = " ") =
 
 fun main() {                    // read in and print HTML-Page
     val htmlRaw = "D:\\OneDrive\\Informatik\\Semester 5\\KV Kotlin\\homework\\src\\ass1\\input.txt".readContent()
+
 }
 
 // Row 5 Element 2
@@ -142,8 +143,18 @@ object HTMLRenderer {
 
 
 
-    fun render(p: Page) {
-        /*TODO do stuff*/
+    fun render(p: Page): String {
+        val builder = StringBuilder()
+        builder.append("<html>\n").append("  <head>\n")
+        builder.append("  <title>\n").append(p.title).append("</title>\n")
+        builder.append("  <head>\n")
+        for(i in p.elements){
+            builder.append(render(i)).append("  ")
+        }
+
+        builder.append("</head>\n")
+        builder.append("<head>\n").append("<html>")
+        return builder.toString()
     }
 }
 
