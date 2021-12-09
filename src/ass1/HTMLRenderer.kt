@@ -1,7 +1,6 @@
-
 package ass1
 
-import ass1.ElementKt.h
+import java.io.File
 
 // Row 1 Element interface
 sealed interface Element
@@ -10,11 +9,11 @@ sealed interface Element
 
 // Row 2 Element 1
 sealed interface TextElement {
-    val text : String
+    val text: String
 }
 
 // Row 2 Element 2
-sealed interface TaggedElement: Element {
+sealed interface TaggedElement : Element {
     val tag: String
     val openTag: String
         get() = "<$tag>"
@@ -25,77 +24,57 @@ sealed interface TaggedElement: Element {
 //------------------------------------------------------------
 
 // Row 3 Element 1
-sealed interface ContaierElement: TaggedElement {
-    val elements : List<Element>
+sealed interface ContainerElement : TaggedElement {
+    val elements: List<Element>
 }
 
 // Row 3 Element 2
-sealed interface  TaggedTextElement : TaggedElement, TextElement
+sealed interface TaggedTextElement : TaggedElement, TextElement
 
 //------------------------------------------------------------
 
 // Row 4 Element 1
-data class Div(override val elements: List<Element>) : ContaierElement {
+data class Div(override val elements: List<Element>) : ContainerElement {
     override val tag: String
         get() = "div"
 
     constructor(vararg elements: Element) : this(elements.toList())
 
-    fun Div(elem: List<Element>){
-        elem.forEach { print("$openTag\n  $it\n$closeTag\n")}
+    fun Div(elem: List<Element>) {
+        elem.forEach { print("$openTag\n  $it\n$closeTag\n") }
     }
 
-    fun Div(arrLit: Array<ListItem>){
-        arrLit.forEach {print("$openTag\n  $it\n$closeTag\n")}
+    fun Div(arrLit: Array<ListItem>) {
+        arrLit.forEach { print("$openTag\n  $it\n$closeTag\n") }
     }
 }
 
 // Row 4 Element 2
-data class ListItem(override val elements: List<Element>) : ContaierElement{
+data class ListItem(override val elements: List<Element>) : ContainerElement {
     override val tag: String
         get() = "li"
 
     constructor(vararg elements: Element) : this(elements.toList())
-
-    fun Listitem(elem: List<Element>){
-        elem.forEach {print("$openTag\n  $it\n$closeTag\n")}
-    }
-
-    fun Listitem(arrLit: Array<Element>){
-        arrLit.forEach {print("$openTag\n  $it\n$closeTag\n")}
-    }
 }
 
 // Row 4 Element 3
-data class HTMLList(override val elements: List<ListItem>, val ordered: Boolean) : ContaierElement {
+data class HTMLList(override val elements: List<ListItem>, val ordered: Boolean) : ContainerElement {
     override val tag: String
-        get() = if(ordered)  "ol" else "ul"
+        get() = if (ordered) "ol" else "ul"
 
-    constructor(vararg elements: ListItem, ordered: Boolean) :this (elements.toList(), ordered)
-
-    fun HTMLList(bool: Boolean, arrLit: Array<ListItem>){
-        arrLit.forEach { print("$openTag\n  $it\n$closeTag\n")}
-    }
-
-    fun HTMLList(lit: List<ListItem>, bool: Boolean ){
-        lit.forEach { print("$openTag\n  $it\n$closeTag\n")}
-    }
+    constructor(vararg elements: ListItem, ordered: Boolean) : this(elements.toList(), ordered)
 }
 
 // Row 4 Element 4
-data class Heading(override val text: String, val level : Int = 1) : TaggedTextElement {
+data class Heading(override val text: String, val level: Int = 1) : TaggedTextElement {
     override var tag: String
         get() = "h$level"
         set(value) {}
-    init {
-        if(level > 6 || level < 1){
-            throw error("level is not in range 1-6: level=$level")
-        }
-    }
 
-    fun Heading(i: Int, str: String){
-        val heading = str.h(i)
-        print("${heading.openTag}$str${heading.closeTag}\n")
+    init {
+        if (level !in 1..6) {
+            error("level is not in range 1-6: level=$level")
+        }
     }
 }
 
@@ -103,93 +82,70 @@ data class Heading(override val text: String, val level : Int = 1) : TaggedTextE
 data class Paragraph(override val text: String) : TaggedTextElement {
     override val tag: String
         get() = "p"
-
-    fun Paragraph(str: String){
-        print("$openTag$str$closeTag\n")
-    }
 }
 
 // Row 4 Element 6
-data class Text(override val text: String) : TextElement{
-
-    fun Text(str: String){
-        print(str)
-    }
+data class Text(override val text: String) : TextElement {
 }
 
 //------------------------------------------------------------
 
 // Row 5 Element 1
-object ElementKt{
 
-    fun String.h(level: Int): Heading =
-        when(level){
-            1 -> this.h1()
-            2 -> this.h2()
-            3 -> this.h3()
-            4 -> this.h4()
-            5 -> this.h5()
-            6 -> this.h6()
-            else -> {Heading(this, level)}
-        }
+fun String.h(level: Int): Heading = Heading(this, level)
 
-    fun String.h1(): Heading = Heading(this, 1)
-    fun String.h2(): Heading = Heading(this, 2)
-    fun String.h3(): Heading = Heading(this, 3)
-    fun String.h4(): Heading = Heading(this, 4)
-    fun String.h5(): Heading = Heading(this, 5)
-    fun String.h6(): Heading = Heading(this, 6)
+fun String.h1(): Heading = Heading(this, 1)
+fun String.h2(): Heading = Heading(this, 2)
+fun String.h3(): Heading = Heading(this, 3)
+fun String.h4(): Heading = Heading(this, 4)
+fun String.h5(): Heading = Heading(this, 5)
+fun String.h6(): Heading = Heading(this, 6)
 
-    fun String.p(): Paragraph = Paragraph(this)
-    fun String.text(): Text = Text(this)
+fun String.p(): Paragraph = Paragraph(this)
+fun String.text(): Text = Text(this)
 
-    fun String.indentEachLine(depth: Int = 2, symbol: String = " ") = this.split("\n").joinToString("\n") { symbol.repeat(depth) + it }
+fun String.indentEachLine(depth: Int = 2, symbol: String = " ") =
+    this.split("\n").joinToString("\n") { symbol.repeat(depth) + it }
 
-    fun main() {
-    /*TODO do stuff*/
-    }
-
-
+fun main() {                    // read in and print HTML-Page
+    val htmlRaw = "D:\\OneDrive\\Informatik\\Semester 5\\KV Kotlin\\homework\\src\\ass1\\input.txt".readContent()
 }
 
 // Row 5 Element 2
-data class Page(val elements: List<Element>, val title: String){
+data class Page(val elements: List<Element>, val title: String) {
 
-    constructor(vararg elements: Element, title: String) : this(elements.asList(),title)
-
-    fun Page(str: String, ele: Array<Element>){}
-    fun Page(str: String, ele: List<Element>){}
+    constructor(vararg elements: Element, title: String) : this(elements.asList(), title)
 }
 
 
 // Row 5 Element 3
 object HTMLRenderer {
 
-    fun render(ele: Element): String{
+    fun render(ele: Element): String =
         when (ele) {
-            is TextElement -> {
-                return ele.text         //"TextElement"
+            is ContainerElement -> {                            // Div, ListItem, HTMLList
+                val builder = StringBuilder()
+                builder.append(ele.openTag)
+                for(i in ele.elements){
+                    builder.append(render(i))
+                }
+                builder.append(ele.closeTag).append("\n")
+                builder.toString()
             }
-            is TaggedElement -> {
-                return ele.toString()   //"TaggedElement"
+            is TaggedTextElement -> {                           //  Heading, Paragraph
+                "${ele.openTag}${ele.text}${ele.closeTag}"
             }
-            is TaggedTextElement -> {
-                return ele.text         //"TaggedTextElement"
-            }
-            else -> {
-                return ""
+            is TextElement -> {                                 // Text
+                ele.text +"\n"
             }
         }
 
-    }
-    fun render(p: Page){
+
+
+    fun render(p: Page) {
         /*TODO do stuff*/
     }
 }
 
-
-
-
-
-//  fun <T> Array<out T>.toList(): List<T>
-//  fun File.writeText(text: String, charset: Charset = Charsets.UTF_8): Unit
+// to read in input
+fun String.readContent(): String = File(this).readText()
