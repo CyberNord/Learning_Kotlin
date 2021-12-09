@@ -2,7 +2,6 @@ package ass1
 
 import java.io.File
 
-
 // Row 1 Element interface
 sealed interface Element
 
@@ -85,7 +84,6 @@ data class Text(override val text: String) : TextElement
 // Row 5 Element 1
 
 fun String.h(level: Int): Heading = Heading(this, level)
-
 fun String.h1(): Heading = Heading(this, 1)
 fun String.h2(): Heading = Heading(this, 2)
 fun String.h3(): Heading = Heading(this, 3)
@@ -99,7 +97,7 @@ fun String.text(): Text = Text(this)
 fun String.indentEachLine(depth: Int = 2, symbol: String = " ") =
     this.split("\n").joinToString("\n") { symbol.repeat(depth) + it }
 
-fun main() {                    // read in and print HTML-Page
+fun main() {
     val page = Page(
         "My Page",
         "Welcome to the Kotlin course".h1(),
@@ -142,15 +140,9 @@ fun main() {                    // read in and print HTML-Page
             )
         )
     )
-
-//    val htmlstuff = HTMLRenderer.render(page)
-//    println(htmlstuff)
-//    val filename : String = "homework_k11908861.html"
-//    var file = File(filename)
-//    file.writeText(htmlstuff)
-    println(HTMLRenderer.render(page))
-
-
+    val htmlRendered= HTMLRenderer.render(page)
+    println(htmlRendered)
+    File("homework.html").writeText(htmlRendered)
 }
 
 // Row 5 Element 2
@@ -183,12 +175,7 @@ object HTMLRenderer {
             is TextElement -> {                                         // Text
                 ele.text.indentEachLine(depth)
             }
-
         }
-
-
-
-
 
     fun render(p: Page): String {
         val builder = StringBuilder()
@@ -204,6 +191,3 @@ object HTMLRenderer {
         return builder.toString()
     }
 }
-
-// to read in input
-fun String.readContent(): String = File(this).readText()
