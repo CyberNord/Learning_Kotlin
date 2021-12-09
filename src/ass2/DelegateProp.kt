@@ -30,7 +30,6 @@ class  StringFileStorage{
             f.createNewFile()
             f.writeText(newValue)
         }
-
     }
 
     operator fun getValue(thisRef: Animal, property: KProperty<*>) : String? {

@@ -2,13 +2,14 @@ package ass1
 
 import java.io.File
 
+
 // Row 1 Element interface
 sealed interface Element
 
 //------------------------------------------------------------
 
 // Row 2 Element 1
-sealed interface TextElement {
+sealed interface TextElement : Element{
     val text: String
 }
 
@@ -39,14 +40,6 @@ data class Div(override val elements: List<Element>) : ContainerElement {
         get() = "div"
 
     constructor(vararg elements: Element) : this(elements.toList())
-
-    fun Div(elem: List<Element>) {
-        elem.forEach { print("$openTag\n  $it\n$closeTag\n") }
-    }
-
-    fun Div(arrLit: Array<ListItem>) {
-        arrLit.forEach { print("$openTag\n  $it\n$closeTag\n") }
-    }
 }
 
 // Row 4 Element 2
@@ -58,11 +51,11 @@ data class ListItem(override val elements: List<Element>) : ContainerElement {
 }
 
 // Row 4 Element 3
-data class HTMLList(override val elements: List<ListItem>, val ordered: Boolean) : ContainerElement {
+data class HTMLList(val ordered: Boolean, override val elements: List<ListItem>) : ContainerElement {
     override val tag: String
         get() = if (ordered) "ol" else "ul"
 
-    constructor(vararg elements: ListItem, ordered: Boolean) : this(elements.toList(), ordered)
+    constructor( ordered: Boolean, vararg elements: ListItem) : this(ordered,elements.toList())
 }
 
 // Row 4 Element 4
@@ -85,8 +78,7 @@ data class Paragraph(override val text: String) : TaggedTextElement {
 }
 
 // Row 4 Element 6
-data class Text(override val text: String) : TextElement {
-}
+data class Text(override val text: String) : TextElement
 
 //------------------------------------------------------------
 
@@ -108,52 +100,107 @@ fun String.indentEachLine(depth: Int = 2, symbol: String = " ") =
     this.split("\n").joinToString("\n") { symbol.repeat(depth) + it }
 
 fun main() {                    // read in and print HTML-Page
-    val htmlRaw = "D:\\OneDrive\\Informatik\\Semester 5\\KV Kotlin\\homework\\src\\ass1\\input.txt".readContent()
+    val page = Page(
+        "My Page",
+        "Welcome to the Kotlin course".h1(),
+        Div(
+            "Kotlin is".p(),
+            HTMLList(
+                true,
+                ListItem("General-purpose programming language".h3(),
+                    HTMLList(false,
+                        ListItem("Backend, Mobile, Stand-Alone, Web, ...".text())
+                    )
+                ),
+                ListItem(
+                    "Modern, multi-paradigm".h3(),
+                    HTMLList(
+                        false,
+                        ListItem("Object-oriented, functional programming (functions as first-class citizens, …), etc.".text()),
+                        ListItem("Statically typed but automatically inferred types".text())
+                    )
+                ),
+                ListItem(
+                    "Emphasis on conciseness / expressiveness / practicality".h3(),
+                    HTMLList(
+                        false,
+                        ListItem("Goodbye Java boilerplate code (getter methods, setter methods, final, etc.)".text()),
+                        ListItem("Common tasks should be short and easy".text()),
+                        ListItem("Mistakes should be caught as early as possible".text()),
+                        ListItem("But no cryptic operators as in Scala".text())
+                    )
+                ),
+                ListItem(
+                    "100% interoperable with Java".h3(),
+                    HTMLList(
+                        false,
+                        ListItem("You have a Java project? Make it a Java/Kotlin project in minutes with 100% interop".text()),
+                        ListItem("Kotlin-to-Java as well as Java-to-Kotlin calls".text()),
+                        ListItem("For example, Kotlin reuses Java’s existing standard library (ArrayList, etc.) and extends it with extension functions (opposed to, e.g., Scala that uses its own list implementations)".text())
+                    )
+                ),
+            )
+        )
+    )
+
+//    val htmlstuff = HTMLRenderer.render(page)
+//    println(htmlstuff)
+//    val filename : String = "homework_k11908861.html"
+//    var file = File(filename)
+//    file.writeText(htmlstuff)
+    println(HTMLRenderer.render(page))
+
 
 }
 
 // Row 5 Element 2
-data class Page(val elements: List<Element>, val title: String) {
+data class Page(val title: String, val elements: List<Element>) {
 
-    constructor(vararg elements: Element, title: String) : this(elements.asList(), title)
+    constructor( title: String,vararg elements: Element) : this( title, elements.asList())
 }
 
 
 // Row 5 Element 3
 object HTMLRenderer {
+    private var depth = 4
 
-    fun render(ele: Element): String =
+    private fun render(ele: Element): String =
         when (ele) {
-            is ContainerElement -> {                            // Div, ListItem, HTMLList
+            is ContainerElement -> {                                    // Div, ListItem, HTMLList
                 val builder = StringBuilder()
-                builder.append(ele.openTag)
-                for(i in ele.elements){
-                    builder.append(render(i))
+                builder.append(ele.openTag.indentEachLine(depth)).append("\n")
+                depth += 2
+                for (i in ele.elements) {
+                    builder.append(render(i)).append("\n")
                 }
-                builder.append(ele.closeTag).append("\n")
+                depth -= 2
+                builder.append(ele.closeTag.indentEachLine(depth))
                 builder.toString()
             }
-            is TaggedTextElement -> {                           //  Heading, Paragraph
-                "${ele.openTag}${ele.text}${ele.closeTag}"
+            is TaggedTextElement -> {                                   //  Heading, Paragraph
+                "${ele.openTag}${ele.text}${ele.closeTag}".indentEachLine(depth)
             }
-            is TextElement -> {                                 // Text
-                ele.text +"\n"
+            is TextElement -> {                                         // Text
+                ele.text.indentEachLine(depth)
             }
+
         }
+
+
 
 
 
     fun render(p: Page): String {
         val builder = StringBuilder()
         builder.append("<html>\n").append("  <head>\n")
-        builder.append("  <title>\n").append(p.title).append("</title>\n")
-        builder.append("  <head>\n")
+        builder.append("    <title>").append(p.title).append("</title>\n")
+        builder.append("  </head>\n")
+        builder.append("  <body>\n")
         for(i in p.elements){
-            builder.append(render(i)).append("  ")
+            builder.append(render(i)).append("\n")
         }
 
-        builder.append("</head>\n")
-        builder.append("<head>\n").append("<html>")
+        builder.append("  </body>\n").append("<html>")
         return builder.toString()
     }
 }
