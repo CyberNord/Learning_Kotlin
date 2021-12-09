@@ -1,7 +1,0 @@
-package fp
-
-
-
-fun main() {
-
-}
