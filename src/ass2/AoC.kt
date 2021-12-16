@@ -48,16 +48,21 @@ Star 1
 // previous
     (2 until data.size).forEach { i ->
         val sum = data[i][0] + data[i][1] + data[i][2]
-        if(prev == Int.MAX_VALUE){
-            println("$sum (N/A - no previous sum)")
-        }else if (sum > prev){
-            println("$sum (increased)")
-            solution++
-        }else if (sum < prev){
-            println("$sum (decreased)")
-        }else {             // sum == prev
-            println("$sum (no change)")
+        when {
+            prev == Int.MAX_VALUE -> {
+                println("$sum (N/A - no previous sum)")
+            }
+            sum > prev -> {
+                println("$sum (increased)")
+                solution++
+            }
+            sum < prev -> {
+                println("$sum (decreased)")
+            }
+            else -> {                               // sum == prev
+                println("$sum (no change)")
 
+            }
         }
         prev = sum
     }
@@ -74,18 +79,22 @@ fun day2() {
     val pos = Position(0,0)
 
     plannedCourse.forEach{ s ->
-        if(s.contains(forward)){
-            val x = s.remove("$forward ").toInt()
-            pos.horizontal += x
-            println("forward $x adds $x to your horizontal position, a total of ${pos.horizontal}")
-        }else if(s.contains(up)) {
-            val x = s.remove("$up ").toInt()
-            pos.depth -= x
-            println("up $x decreases your depth by $x, resulting in a value of ${pos.depth}")
-        }else if(s.contains(down )) {
-            val x = s.remove("$down ").toInt()
-            pos.depth += x
-            println("up $x adds $x to your depth, resulting in a value of ${pos.depth}")
+        when {
+            s.contains(forward) -> {
+                val x = s.remove("$forward ").toInt()
+                pos.horizontal += x
+                println("forward $x adds $x to your horizontal position, a total of ${pos.horizontal}")
+            }
+            s.contains(up) -> {
+                val x = s.remove("$up ").toInt()
+                pos.depth -= x
+                println("up $x decreases your depth by $x, resulting in a value of ${pos.depth}")
+            }
+            s.contains(down ) -> {
+                val x = s.remove("$down ").toInt()
+                pos.depth += x
+                println("up $x adds $x to your depth, resulting in a value of ${pos.depth}")
+            }
         }
     }
 
