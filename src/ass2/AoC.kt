@@ -11,7 +11,14 @@ fun main(){
 }
 
 
-data class Position(var horizontal: Int, var depth: Int)
+sealed interface PosInt {
+    val horizontal: Int
+    val depth: Int
+}
+
+// #2 Write and use at least one data class (for example to store your data)
+// #4 Override and use at least one operator (either implemented in a class or as an extension method)
+data class Position(override var horizontal: Int, override var depth: Int) : PosInt
 
 fun day1() {
 // The problem-file
@@ -44,6 +51,7 @@ Star 1
         idx++
     }
 
+// #1 Write and use at least one lambda expression (for example to map each read line (String) to a suitable type (e.g., Int))
 // Count the values that are bigger than the
 // previous
     (2 until data.size).forEach { i ->
@@ -78,6 +86,7 @@ fun day2() {
     val forward = "forward"
     val pos = Position(0,0)
 
+    // #1 Write and use at least one lambda expression (for example to map each read line (String) to a suitable type (e.g., Int))
     plannedCourse.forEach{ s ->
         when {
             s.contains(forward) -> {
@@ -102,6 +111,8 @@ fun day2() {
 }
 
 // extensions
+// #3 Write and use at least on extension method (for example to read the data from a File)
+// #1 Write and use at least one lambda expression (for example to map each read line (String) to a suitable type (e.g., Int))
 fun String.readLines(): List<String> = File(this).readLines()
 fun String.readLinesAsInt() = this.readLines().map { it.toInt() }
 fun String.remove(str: String) = this.replace(str, "")
