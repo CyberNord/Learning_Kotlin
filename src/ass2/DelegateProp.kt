@@ -4,24 +4,24 @@ import java.io.File
 import kotlin.reflect.KProperty
 
 
-data class Animal(
+data class Student(
     val dna : String
 ){
-    var hairColor : String?  by StringFileStorage()
+    var fieldOfStudy : String?  by StringFileStorage()
     var name: String?  by StringFileStorage()
-    var hairAmount : Int?  by IntFileStorage()
+    var stressLevel : Int?  by IntFileStorage()
 
     override fun toString(): String{
-        return "$dna -$name - $hairColor - $hairAmount"
+        return "$dna - $name - $fieldOfStudy - $stressLevel"
     }
 }
 
-private fun propertyFileName(thisRef: Animal, property: KProperty<*>)=
+private fun propertyFileName(thisRef: Student, property: KProperty<*>)=
     "${thisRef.dna}_${property.name}.prop"
 
 
 class  StringFileStorage{
-    operator fun setValue(thisRef: Animal, property: KProperty<*>, newValue : String?) {
+    operator fun setValue(thisRef: Student, property: KProperty<*>, newValue : String?) {
         val f = File(propertyFileName(thisRef, property))
         if(f.exists()) {
             f.delete()
@@ -32,7 +32,7 @@ class  StringFileStorage{
         }
     }
 
-    operator fun getValue(thisRef: Animal, property: KProperty<*>) : String? {
+    operator fun getValue(thisRef: Student, property: KProperty<*>) : String? {
         val f = File(propertyFileName(thisRef, property))
         if(f.exists()){
             val content = f.readText()
@@ -45,7 +45,7 @@ class  StringFileStorage{
 }
 
 class IntFileStorage {
-    operator fun setValue(thisRef: Animal, property: KProperty<*>, newValue: Int?) {
+    operator fun setValue(thisRef: Student, property: KProperty<*>, newValue: Int?) {
         val f = File(propertyFileName(thisRef, property))
         if(f.exists()) {
             f.delete()
@@ -55,7 +55,7 @@ class IntFileStorage {
             f.writeText(newValue.toString())
         }
     }
-    operator fun getValue(thisRef: Animal, property: KProperty<*>): Int? {
+    operator fun getValue(thisRef: Student, property: KProperty<*>): Int? {
         val f = File(propertyFileName(thisRef, property))
         if(f.exists()) {
             return f.readText().toInt()
@@ -66,13 +66,25 @@ class IntFileStorage {
 }
 
 fun main(){
-    val animal = Animal("TACTACGG")
-    println(animal)
+    val stressedStudent = Student("Nullpointer")
+    val chilledStudent = Student("LOG4J")
+    val lazyStudent = Student("YYX")
+    println(stressedStudent)
 
-    animal.name = "Harry"
-    animal.hairAmount = 9001
-    animal. hairColor = "Green"
+    stressedStudent.name = "Matthias"
+    stressedStudent.stressLevel = 9001
+    stressedStudent. fieldOfStudy = "ComputerScience"
 
-    println(animal)
+    chilledStudent.name = "Mark"
+    chilledStudent.stressLevel = 1500
+    chilledStudent. fieldOfStudy = "ComputerScienceMaster"
+
+    lazyStudent.name = "Kevin"
+    lazyStudent.stressLevel = -50
+    lazyStudent. fieldOfStudy = "BWL"
+
+    println(stressedStudent)
+    println(chilledStudent)
+    println(lazyStudent)
 
 }
