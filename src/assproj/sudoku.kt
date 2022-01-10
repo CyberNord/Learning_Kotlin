@@ -73,8 +73,8 @@ private fun check(sudokuBoard: Array<IntArray>, row: Int, col: Int, number: Int)
 
     // check box
     (boxCol until boxColEnd).forEach {
-            i -> (boxRow until boxRowEnd).forEach {
-            j -> when (number) { sudokuBoard[j][i] -> { return false } }
+            c -> (boxRow until boxRowEnd).forEach {
+            r -> when (number) { sudokuBoard[r][c] -> { return false } }
         }
     }
 
