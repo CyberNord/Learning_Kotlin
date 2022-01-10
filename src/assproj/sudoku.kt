@@ -7,8 +7,6 @@ import kotlin.math.sqrt
 // Extension
 fun String.readLines(): List<String> = File(this).readLines()
 
-var counter = 0
-
 fun main() {
 
     // Sudoku's with solutions
@@ -20,6 +18,7 @@ fun main() {
     pathSol = "src\\assproj\\solutions\\sol2.txt"
     sudokuSolver(fill(path),pathSol)
 
+    // one without Solution
     path = "src\\assproj\\problems\\sudoku2.txt"
     sudokuSolver(fill(path),null)
 
@@ -41,9 +40,6 @@ private fun sudokuSolver(sudokuBoard: Array<IntArray>, pathSol: String ? ){
     if (sudokuBoard.contentDeepEquals(sudokuBoardSol)) {
         println("\nSolution is correct")
     }
-
-    println("This is Sudoku #$counter solved")
-    counter++
 }
 
 // get initial status of Sudoku
@@ -141,11 +137,3 @@ private fun solver(sudokuBoard: Array<IntArray>): Boolean {
     }
     return false
 }
-
-
-
-
-
-
-
-
