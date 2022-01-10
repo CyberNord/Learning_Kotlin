@@ -3,6 +3,7 @@ package assproj
 import java.io.File
 import kotlin.math.sqrt
 
+
 // Extension
 fun String.readLines(): List<String> = File(this).readLines()
 
@@ -23,18 +24,15 @@ fun main() {
     sudokuSolver(fill(path),null)
 
     // a full set of sudoku's
-    path = "src\\assproj\\creator\\0.txt"
+    path = "src\\assproj\\creator\\3.txt"
     val problemSet = fillExtended(path)
     problemSet.forEach { sudokuSolver(it, null) }
-
-
 }
 
 private fun sudokuSolver(sudokuBoard: Array<IntArray>, pathSol: String ? ){
-    val length = sudokuBoard.size
-    print(sudokuBoard, length, false)
-    if (solver(sudokuBoard, length)) {
-        print(sudokuBoard, length, true) // print solution
+    print(sudokuBoard, false)
+    if (solver(sudokuBoard)) {
+        print(sudokuBoard,  true)
     } else {
         println("No solution was found")
     }
@@ -53,9 +51,8 @@ private fun fill(path: String): Array<IntArray> {
     val sudokuProblem = Array(9) { IntArray(9) }
     val content = path.readLines()
     val list = content.map { it.split(" ") }
-
-    for (r in 0..8) {
-        for (c in 0..8) {
+    (0..8).forEach { r ->
+        (0..8).forEach { c ->
             sudokuProblem[r][c] = list[r][c].toInt()
         }
     }
@@ -65,36 +62,30 @@ private fun fill(path: String): Array<IntArray> {
 private fun fillExtended(path: String): Array<Array<IntArray>> {
     val sudokuProblemSet = Array(1000) {Array(9) { IntArray(9) }}
     val content = path.readLines()
-    var counter = 0
-    for (a in 0 until 1000) {
+    (0 until 1000).forEach { a ->
         val currChunk = content[a].chunked(1)
-        for (r in 0..80) {
-            val row = r%9
+        (0..80).forEach { r ->
             val col = r/9
-                sudokuProblemSet[a][col][row] = currChunk[r].toInt()
-                counter++
+            val row = r%9
+            sudokuProblemSet[a][col][row] = currChunk[r].toInt()
         }
     }
     return sudokuProblemSet
 }
 
 // print out given array
-private fun print(sudokuBoard: Array<IntArray>, n: Int, end: Boolean) {
+private fun print(sudokuBoard: Array<IntArray>, end: Boolean) {
     if(end) {
         println("\nThe Solution:\n")
     }else{
         println("\nThe Input:\n")
     }
-    for (r in 0 until n) {
-        for (c in 0 until n) {
+    for (r in 0 until 9) {
+        for (c in 0 until 9) {
             print(sudokuBoard[r][c])
             print(" ")
         }
         print("\n")
-        //for printing spaces to form grid
-        if ((r + 1) % sqrt(n.toDouble()).toInt() == 0) {
-            print("")
-        }
     }
 }
 
@@ -122,30 +113,25 @@ private fun check(sudokuBoard: Array<IntArray>, row: Int, col: Int, number: Int)
     return true
 }
 
-private fun solver(sudokuBoard: Array<IntArray>, number: Int): Boolean {
-    var row = -1
-    var col = -1
-    var empty = true
-
-    (0 until number).forEach { r ->
-        (0 until number).forEach { c ->
-            if (sudokuBoard[r][c] == 0) {
-                empty = false
-                row = r
-                col = c
-            }
-        }
+private fun solver(sudokuBoard: Array<IntArray>): Boolean {
+    val flatList = sudokuBoard.flatMap { it.toList()}
+    val row: Int
+    val col: Int
+    if (!flatList.contains(0)){
+        return true
+    }else {
+        val r = flatList.indexOf(0)
+        col = r%9
+        row = r/9
     }
-    if (empty) { return true }
-
 
     // Go through every empty field and try next number, then check recursively if it is correct.
-    (1..number).forEach {
+    (1..9).forEach {
             k -> when {
                 check(sudokuBoard, row, col, k) -> {
                     sudokuBoard[row][col] = k
 
-                if (solver(sudokuBoard, number)) {
+                if (solver(sudokuBoard)) {
                     return true
                 } else {
                     sudokuBoard[row][col] = 0
