@@ -1,4 +1,4 @@
-package assproj
+package sudoku
 
 import java.io.File
 import kotlin.math.sqrt
@@ -10,20 +10,20 @@ fun String.readLines(): List<String> = File(this).readLines()
 fun main() {
 
     // Sudoku's with solutions
-    var path = "src\\assproj\\problems\\sudoku1.txt"
-    var pathSol = "src\\assproj\\solutions\\sol1.txt"
+    var path = "src\\sudoku\\problems\\sudoku1.txt"
+    var pathSol = "src\\sudoku\\solutions\\sol1.txt"
     sudokuSolver(fill(path), pathSol)
 
-    path = "src\\assproj\\problems\\sudoku2.txt"
-    pathSol = "src\\assproj\\solutions\\sol2.txt"
+    path = "src\\sudoku\\problems\\sudoku2.txt"
+    pathSol = "src\\sudoku\\solutions\\sol2.txt"
     sudokuSolver(fill(path),pathSol)
 
     // one without Solution
-    path = "src\\assproj\\problems\\sudoku2.txt"
+    path = "src\\sudoku\\problems\\sudoku2.txt"
     sudokuSolver(fill(path),null)
 
     // a full set of sudoku's
-    path = "src\\assproj\\creator\\3.txt"
+    path = "src\\sudoku\\creator\\3.txt"
     val problemSet = fillExtended(path)
     problemSet.forEach { sudokuSolver(it, null) }
 }
