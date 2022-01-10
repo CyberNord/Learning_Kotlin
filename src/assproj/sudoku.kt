@@ -9,20 +9,35 @@ fun String.readLines(): List<String> = File(this).readLines()
 
 
 fun main() {
-    val grid = fill("D:src\\assproj\\sudoku1.txt")
-    val sol = fill("D:src\\assproj\\sol1.txt")
-//    val grid = fill("src\\assproj\\sudoku2.txt")
-//    val sol = fill("rc\\assproj\\sol2.txt")
 
-    val length = grid.size
-    print(grid, length, false)
-    if (solver(grid, length)) {
-        print(grid, length, true) // print solution
+    var path = "D:src\\assproj\\problems\\sudoku1.txt"
+    var pathSol = "D:src\\assproj\\solutions\\sol1.txt"
+    sudokuSolver(path,pathSol)
+    path = "D:src\\assproj\\problems\\sudoku2.txt"
+    pathSol = "D:src\\assproj\\solutions\\sol2.txt"
+    sudokuSolver(path,pathSol)
+    path = "D:src\\assproj\\problems\\sudoku2.txt"
+    sudokuSolver(path,null)
+
+
+
+
+
+}
+
+private fun sudokuSolver(path: String, pathSol: String?){
+    val sudokuBoardLoc = fill(path)
+
+    val length = sudokuBoardLoc.size
+    print(sudokuBoardLoc, length, false)
+    if (solver(sudokuBoardLoc, length)) {
+        print(sudokuBoardLoc, length, true) // print solution
     } else {
         println("No solution was found")
     }
 
-    if(grid.contentDeepEquals(sol)){
+    val sudokuBoardSolLoc = pathSol?.let { fill(it) }
+    if (sudokuBoardLoc.contentDeepEquals(sudokuBoardSolLoc)) {
         println("\nSolution is correct")
     }
 }
@@ -34,9 +49,9 @@ private fun fill(path: String): Array<IntArray> {
     val list = content.map { it.split(" ") }
     var counter = 0
 
-    for (i in 0..8) {
-        for (j in 0..8) {
-            grid[i][j] = list[i][j].toInt()
+    for (r in 0..8) {
+        for (c in 0..8) {
+            grid[r][c] = list[r][c].toInt()
             counter++
         }
     }
@@ -50,14 +65,14 @@ private fun print(sudokuBoard: Array<IntArray>, N: Int, end: Boolean) {
     }else{
         println("\nThe Input:\n")
     }
-    for (i in 0 until N) {
-        for (j in 0 until N) {
-            print(sudokuBoard[i][j])
+    for (r in 0 until N) {
+        for (c in 0 until N) {
+            print(sudokuBoard[r][c])
             print(" ")
         }
         print("\n")
         //for printing spaces to form grid
-        if ((i + 1) % sqrt(N.toDouble()).toInt() == 0) {
+        if ((r + 1) % sqrt(N.toDouble()).toInt() == 0) {
             print("")
         }
     }
@@ -79,10 +94,10 @@ private fun check(sudokuBoard: Array<IntArray>, row: Int, col: Int, number: Int)
     }
 
     // check row
-    sudokuBoard.indices.forEach { i -> when (number) {sudokuBoard[row][i] -> { return false } } }
+    sudokuBoard.indices.forEach { c -> when (number) {sudokuBoard[row][c] -> { return false } } }
 
     // check column
-    sudokuBoard.indices.forEach { i -> when (number) { sudokuBoard[i][col] -> { return false } } }
+    sudokuBoard.indices.forEach { r -> when (number) { sudokuBoard[r][col] -> { return false } } }
 
     return true
 }
