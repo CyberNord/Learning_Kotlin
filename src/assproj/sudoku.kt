@@ -3,76 +3,96 @@ package assproj
 import java.io.File
 import kotlin.math.sqrt
 
-
 // Extension
 fun String.readLines(): List<String> = File(this).readLines()
 
+var counter = 0
 
 fun main() {
 
-    var path = "D:src\\assproj\\problems\\sudoku1.txt"
-    var pathSol = "D:src\\assproj\\solutions\\sol1.txt"
-    sudokuSolver(path,pathSol)
-    path = "D:src\\assproj\\problems\\sudoku2.txt"
-    pathSol = "D:src\\assproj\\solutions\\sol2.txt"
-    sudokuSolver(path,pathSol)
-    path = "D:src\\assproj\\problems\\sudoku2.txt"
-    sudokuSolver(path,null)
+    // Sudoku's with solutions
+    var path = "src\\assproj\\problems\\sudoku1.txt"
+    var pathSol = "src\\assproj\\solutions\\sol1.txt"
+    sudokuSolver(fill(path), pathSol)
 
+    path = "src\\assproj\\problems\\sudoku2.txt"
+    pathSol = "src\\assproj\\solutions\\sol2.txt"
+    sudokuSolver(fill(path),pathSol)
 
+    path = "src\\assproj\\problems\\sudoku2.txt"
+    sudokuSolver(fill(path),null)
 
+    // a full set of sudoku's
+    path = "src\\assproj\\creator\\0.txt"
+    val problemSet = fillExtended(path)
+    problemSet.forEach { sudokuSolver(it, null) }
 
 
 }
 
-private fun sudokuSolver(path: String, pathSol: String?){
-    val sudokuBoardLoc = fill(path)
-
-    val length = sudokuBoardLoc.size
-    print(sudokuBoardLoc, length, false)
-    if (solver(sudokuBoardLoc, length)) {
-        print(sudokuBoardLoc, length, true) // print solution
+private fun sudokuSolver(sudokuBoard: Array<IntArray>, pathSol: String ? ){
+    val length = sudokuBoard.size
+    print(sudokuBoard, length, false)
+    if (solver(sudokuBoard, length)) {
+        print(sudokuBoard, length, true) // print solution
     } else {
         println("No solution was found")
     }
 
-    val sudokuBoardSolLoc = pathSol?.let { fill(it) }
-    if (sudokuBoardLoc.contentDeepEquals(sudokuBoardSolLoc)) {
+    val sudokuBoardSol = pathSol?.let { fill(it) }
+    if (sudokuBoard.contentDeepEquals(sudokuBoardSol)) {
         println("\nSolution is correct")
     }
+
+    println("This is Sudoku #$counter solved")
+    counter++
 }
 
 // get initial status of Sudoku
 private fun fill(path: String): Array<IntArray> {
-    val grid = Array(9) { IntArray(9) }
+    val sudokuProblem = Array(9) { IntArray(9) }
     val content = path.readLines()
     val list = content.map { it.split(" ") }
-    var counter = 0
 
     for (r in 0..8) {
         for (c in 0..8) {
-            grid[r][c] = list[r][c].toInt()
-            counter++
+            sudokuProblem[r][c] = list[r][c].toInt()
         }
     }
-    return grid
+    return sudokuProblem
+}
+
+private fun fillExtended(path: String): Array<Array<IntArray>> {
+    val sudokuProblemSet = Array(1000) {Array(9) { IntArray(9) }}
+    val content = path.readLines()
+    var counter = 0
+    for (a in 0 until 1000) {
+        val currChunk = content[a].chunked(1)
+        for (r in 0..80) {
+            val row = r%9
+            val col = r/9
+                sudokuProblemSet[a][col][row] = currChunk[r].toInt()
+                counter++
+        }
+    }
+    return sudokuProblemSet
 }
 
 // print out given array
-private fun print(sudokuBoard: Array<IntArray>, N: Int, end: Boolean) {
+private fun print(sudokuBoard: Array<IntArray>, n: Int, end: Boolean) {
     if(end) {
         println("\nThe Solution:\n")
     }else{
         println("\nThe Input:\n")
     }
-    for (r in 0 until N) {
-        for (c in 0 until N) {
+    for (r in 0 until n) {
+        for (c in 0 until n) {
             print(sudokuBoard[r][c])
             print(" ")
         }
         print("\n")
         //for printing spaces to form grid
-        if ((r + 1) % sqrt(N.toDouble()).toInt() == 0) {
+        if ((r + 1) % sqrt(n.toDouble()).toInt() == 0) {
             print("")
         }
     }
