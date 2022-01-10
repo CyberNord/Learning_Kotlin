@@ -8,7 +8,7 @@ import kotlin.math.sqrt
 fun String.readLines(): List<String> = File(this).readLines()
 
 
-fun main(args: Array<String>) {
+fun main() {
     val grid = fill("D:src\\assproj\\sudoku1.txt")
     val sol = fill("D:src\\assproj\\sol1.txt")
 //    val grid = fill("src\\assproj\\sudoku2.txt")
